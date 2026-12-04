@@ -55,6 +55,7 @@
       <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
       <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
       <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     </defs>
   </svg>
@@ -78,6 +79,7 @@
         <a href="#layanan">Layanan</a>
         <a href="#demo">Demo</a>
         <a href="#cuan">Hitung Cuan</a>
+        <a href="#aplikasi">Aplikasi</a>
         <a href="#cara">Cara Gabung</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -125,7 +127,7 @@
             <a class="btn btn--primary js-wa" href="#gabung">
               <svg class="ico"><use href="#i-wa"/></svg> Daftar Jadi Mitra
             </a>
-            <a class="btn btn--ghost" href="#demo">Coba Demo <svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#aplikasi"><svg class="ico"><use href="#i-download"/></svg> Download APK</a>
           </div>
           <ul class="hero__chips">
             <li>⚡ Transaksi otomatis</li>
@@ -427,18 +429,82 @@
       </div>
     </section>
 
-    <!-- ================= CARA GABUNG ================= -->
-    <section class="section section--alt" id="cara" aria-labelledby="cara-title">
+    <!-- ================= APLIKASI / DOWNLOAD APK =================
+         To publish a new version: create a GitHub Release with the APK attached,
+         then update the href, version, size, Android minimum and SHA-256 below. -->
+    <section class="section section--alt" id="aplikasi" aria-labelledby="app-title">
       <div class="container">
         <header class="section__head reveal">
-          <p class="kicker">// 06 — CARA GABUNG</p>
+          <p class="kicker">// 06 — APLIKASI ANDROID</p>
+          <h2 id="app-title">Loketmu, kini dalam <em>satu aplikasi</em>.</h2>
+          <p class="section__lead">Unduh aplikasi <strong>Pelangi Pay</strong> untuk bertransaksi sebagai mitra Ngonaroid Digital Store: isi pulsa, bayar tagihan, cek saldo, dan pantau riwayat transaksi langsung dari HP Android.</p>
+        </header>
+
+        <div class="app">
+          <div class="panel app__card reveal">
+            <div class="app__id">
+              <div class="app__icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40"><path d="M6 34V6l14 18V6M20 34l14-18v18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="bevel"/></svg>
+              </div>
+              <div>
+                <h3>Pelangi Pay</h3>
+                <p class="app__sub">Aplikasi mitra · Android</p>
+              </div>
+              <span class="pill app__ver">v0.3.0</span>
+            </div>
+
+            <dl class="app__meta">
+              <div><dt>Versi</dt><dd>0.3.0</dd></div>
+              <div><dt>Ukuran</dt><dd>±54 MB</dd></div>
+              <div><dt>Minimal</dt><dd>Android 7.0</dd></div>
+              <div><dt>Format</dt><dd>APK</dd></div>
+            </dl>
+
+            <a class="btn btn--primary btn--block btn--xl" id="apkLink"
+               href="https://github.com/ngonar/ngonaroid.github.io/releases/download/v0.3.0/pelangi-pay-v0.3.0.apk"
+               download>
+              <svg class="ico"><use href="#i-download"/></svg> Download APK
+            </a>
+            <p class="app__note">Gratis. Unduh hanya dari situs resmi ini atau dari admin kami.</p>
+
+            <details class="app__hash">
+              <summary>Verifikasi file (SHA-256)</summary>
+              <div class="app__hash-row">
+                <code id="apkHash">b8819d859d2c014579f8de3d04650f7281a5f4b0c1222bee2257c652a37f73ae</code>
+                <button type="button" class="app__copy" id="copyHash">Salin</button>
+              </div>
+            </details>
+          </div>
+
+          <div class="app__side">
+            <div class="panel app__qr reveal">
+              <div class="qr" id="apkQr" role="img" aria-label="Kode QR untuk mengunduh APK Pelangi Pay"></div>
+              <p><strong>Buka di komputer?</strong> Pindai kode QR ini dengan kamera HP Android-mu untuk langsung mengunduh.</p>
+            </div>
+
+            <ol class="panel install reveal">
+              <li><b>Unduh</b> file APK melalui tombol <i>Download APK</i>.</li>
+              <li><b>Buka</b> file dari notifikasi atau folder <i>Download</i>.</li>
+              <li>Jika diminta, <b>izinkan</b> “Instal aplikasi tidak dikenal” untuk browser atau file manager.</li>
+              <li><b>Instal</b>, buka Pelangi Pay, lalu masuk dengan akun mitra dari admin.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARA GABUNG ================= -->
+    <section class="section" id="cara" aria-labelledby="cara-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">// 07 — CARA GABUNG</p>
           <h2 id="cara-title">Empat langkah menuju <em>online</em>.</h2>
         </header>
         <ol class="steps">
           <li class="step reveal">
             <span class="step__n"><b>01</b></span>
             <h3>Daftar</h3>
-            <p>Hubungi admin via WhatsApp dan isi data singkat untuk membuat akun mitra.</p>
+            <p>Unduh aplikasi Pelangi Pay, lalu hubungi admin via WhatsApp untuk membuat akun mitra.</p>
           </li>
           <li class="step reveal">
             <span class="step__n"><b>02</b></span>
@@ -460,10 +526,10 @@
     </section>
 
     <!-- ================= FAQ ================= -->
-    <section class="section" id="faq" aria-labelledby="faq-title">
+    <section class="section section--alt" id="faq" aria-labelledby="faq-title">
       <div class="container container--narrow">
         <header class="section__head reveal">
-          <p class="kicker">// 07 — FAQ</p>
+          <p class="kicker">// 08 — FAQ</p>
           <h2 id="faq-title">Pertanyaan yang sering <em>muncul</em>.</h2>
         </header>
         <div class="faq">
@@ -482,6 +548,10 @@
           <details class="panel reveal">
             <summary>Bagaimana jika transaksi gagal?</summary>
             <p>Jika transaksi gagal diproses, saldo yang terpotong akan dikembalikan ke akunmu. Tim support juga siap membantu bila ada kendala.</p>
+          </details>
+          <details class="panel reveal">
+            <summary>Kenapa aplikasinya tidak ada di Play Store?</summary>
+            <p>Saat ini Pelangi Pay dibagikan langsung dalam bentuk file APK lewat <a href="#aplikasi">halaman unduhan</a> ini. Android mungkin menampilkan peringatan karena aplikasi dipasang dari luar Play Store. Itu wajar, selama file diunduh dari situs resmi ini. Kamu juga bisa mencocokkan kode SHA-256 yang tertera.</p>
           </details>
           <details class="panel reveal">
             <summary>Kapan saya bisa bertransaksi?</summary>
@@ -517,6 +587,7 @@
     </div>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>

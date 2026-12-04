@@ -530,6 +530,40 @@
   });
 
   /* =========================================================
+     APK DOWNLOAD: QR code + copy SHA-256
+     ========================================================= */
+  const apkLink = $('#apkLink');
+  const qrBox = $('#apkQr');
+  if (apkLink && qrBox) {
+    if (typeof window.QRCode === 'function') {
+      new window.QRCode(qrBox, {
+        text: apkLink.href, width: 116, height: 116,
+        colorDark: '#07060f', colorLight: '#ffffff',
+        correctLevel: window.QRCode.CorrectLevel.M,
+      });
+      qrBox.removeAttribute('title'); // the library sets the raw URL as a tooltip
+    } else {
+      qrBox.closest('.app__qr').style.display = 'none'; // CDN blocked: the button still works
+    }
+  }
+  const copyBtn = $('#copyHash');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const hash = $('#apkHash').textContent.trim();
+      try {
+        await navigator.clipboard.writeText(hash);
+        copyBtn.textContent = 'Tersalin ✓';
+      } catch (e) {
+        const range = document.createRange();
+        range.selectNodeContents($('#apkHash'));
+        const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        copyBtn.textContent = 'Tekan Ctrl+C';
+      }
+      setTimeout(() => { copyBtn.textContent = 'Salin'; }, 2000);
+    });
+  }
+
+  /* =========================================================
      PROFIT CALCULATOR
      ========================================================= */
   const rTrx = $('#rTrx'), rMargin = $('#rMargin'), rDays = $('#rDays');
