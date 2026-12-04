@@ -149,7 +149,7 @@ main, .footer { position: relative; z-index: 1; }
 .brand__text small { font-size: .55rem; font-weight: 500; letter-spacing: .38em; color: var(--c1); }
 .nav__links { display: flex; gap: 4px; margin-left: auto; }
 .nav__links a {
-  position: relative; text-decoration: none; padding: 8px 12px;
+  position: relative; text-decoration: none; white-space: nowrap; padding: 8px 12px;
   font-weight: 600; font-size: .95rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
   transition: color .2s;
 }
@@ -487,6 +487,30 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .cta h2 { font-size: clamp(1.8rem, 5.5vw, 4rem); font-weight: 900; text-shadow: 0 0 calc(24px * var(--glow)) var(--c1); }
 .cta p:not(.kicker) { max-width: 52ch; font-size: 1.2rem; color: var(--muted); font-weight: 500; }
 
+/* social */
+.social { margin-top: 28px; width: min(640px, 100%); }
+.cta p.social__title { max-width: none; font-family: var(--font-mono); font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c2); margin-bottom: 14px; }
+.social__list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.social__card {
+  --brand: var(--c1);
+  display: flex; align-items: center; gap: 14px; padding: 16px 18px; text-align: left; text-decoration: none;
+  background: var(--surface); border: 1px solid var(--line);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: transform .25s var(--ease), border-color .25s, box-shadow .25s;
+}
+.social__card--yt { --brand: #ff2b4f; }
+.social__card--tt { --brand: var(--c2); }
+.social__card > .ico--lg { color: var(--brand); filter: drop-shadow(0 0 calc(8px * var(--glow)) var(--brand)); }
+.social__text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.social__text b { font-family: var(--font-display); font-size: .95rem; letter-spacing: .08em; }
+.social__text small { font-family: var(--font-mono); font-size: .85rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.social__go { margin-left: auto; color: var(--muted); transition: transform .25s var(--ease), color .25s; }
+.social__card:hover { transform: translateY(-3px); border-color: var(--brand); box-shadow: 0 0 calc(22px * var(--glow)) color-mix(in srgb, var(--brand) 45%, transparent); }
+.social__card:hover .social__go { color: var(--brand); transform: translateX(4px); }
+.footer__social { display: flex; gap: 10px; }
+.footer__social a { display: grid; place-items: center; width: 42px; height: 42px; color: var(--muted); border: 1px solid var(--line); transition: color .2s, border-color .2s, box-shadow .2s; }
+.footer__social a:hover { color: var(--c1); border-color: var(--c1); box-shadow: 0 0 calc(14px * var(--glow)) color-mix(in srgb, var(--c1) 50%, transparent); }
+
 /* footer */
 .footer { padding: 40px 0; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 85%, transparent); }
 .footer__inner { display: grid; gap: 14px; justify-items: center; text-align: center; }
@@ -534,11 +558,11 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 }
 
 /* ---------- responsive ---------- */
-@media (max-width: 1080px) {
+@media (max-width: 1260px) {
   .hud-clock { display: none; }
   .nav__links a { padding: 8px 9px; font-size: .88rem; }
 }
-@media (max-width: 920px) {
+@media (max-width: 1040px) {
   .burger { display: flex; }
   .nav__links {
     position: fixed; top: var(--nav-h); left: 0; right: 0;
@@ -552,6 +576,8 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
   .nav__links a { padding: 14px 6px; font-size: 1.05rem; border-bottom: 1px solid var(--line); }
   .nav__links a::after { display: none; }
   .nav__hud { margin-left: auto; }
+}
+@media (max-width: 920px) {
   .hero__inner { grid-template-columns: 1fr; gap: 40px; }
   .hero__device { display: none; }
   .grid--3 { grid-template-columns: 1fr 1fr; }
@@ -574,6 +600,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
   .app__meta div:nth-child(3) { border-left: 0; }
   .app__meta div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .app__qr { flex-direction: column; text-align: center; }
+  .social__list { grid-template-columns: 1fr; }
   .terminal { min-height: 340px; }
   .terminal__body { font-size: .88rem; }
   .skyline--far { height: 34%; }
