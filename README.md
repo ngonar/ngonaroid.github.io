@@ -5,12 +5,13 @@ It uses a cyberpunk theme that switches between day and night automatically by t
 
 ## Structure
 
-```
+```text
 index.html            # main page
 assets/css/style.css  # day/night themes, layout, animations
 assets/js/main.js     # theme engine, skyline, effects, demo, profit calculator
 assets/img/favicon.svg
 .nojekyll             # stop GitHub Pages from processing the site with Jekyll
+CNAME                 # custom domain (ngonaro.id)
 ```
 
 There is no build step. Everything is static HTML, CSS and JS.
@@ -38,5 +39,5 @@ python -m http.server 8000
 
 1. Push to the `main` branch of the `ngonar/ngonaroid.github.io` repository.
 2. In **Settings → Pages**, choose *Deploy from a branch* → `main` / `(root)`.
-3. The site will be live at `https://ngonar.github.io/ngonaroid.github.io/`.
-   (To get the `https://ngonar.github.io` address, rename the repository to `ngonar.github.io`.)
+3. The site is served on the custom domain in `CNAME`: **https://ngonaro.id**
+   (set the DNS records at your domain registrar as described in the GitHub Pages docs).
