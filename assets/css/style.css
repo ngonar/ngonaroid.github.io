@@ -488,9 +488,9 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .cta p:not(.kicker) { max-width: 52ch; font-size: 1.2rem; color: var(--muted); font-weight: 500; }
 
 /* social */
-.social { margin-top: 28px; width: min(640px, 100%); }
+.social { margin-top: 28px; width: min(900px, 100%); }
 .cta p.social__title { max-width: none; font-family: var(--font-mono); font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c2); margin-bottom: 14px; }
-.social__list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.social__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .social__card {
   --brand: var(--c1);
   display: flex; align-items: center; gap: 14px; padding: 16px 18px; text-align: left; text-decoration: none;
@@ -500,6 +500,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 }
 .social__card--yt { --brand: #ff2b4f; }
 .social__card--tt { --brand: var(--c2); }
+.social__card--ig { --brand: #ff4fa8; }
 .social__card > .ico--lg { color: var(--brand); filter: drop-shadow(0 0 calc(8px * var(--glow)) var(--brand)); }
 .social__text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
 .social__text b { font-family: var(--font-display); font-size: .95rem; letter-spacing: .08em; }
@@ -578,6 +579,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
   .nav__hud { margin-left: auto; }
 }
 @media (max-width: 920px) {
+  .social__list { grid-template-columns: 1fr; width: min(420px, 100%); margin-inline: auto; }
   .hero__inner { grid-template-columns: 1fr; gap: 40px; }
   .hero__device { display: none; }
   .grid--3 { grid-template-columns: 1fr 1fr; }
@@ -600,7 +602,6 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
   .app__meta div:nth-child(3) { border-left: 0; }
   .app__meta div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .app__qr { flex-direction: column; text-align: center; }
-  .social__list { grid-template-columns: 1fr; }
   .terminal { min-height: 340px; }
   .terminal__body { font-size: .88rem; }
   .skyline--far { height: 34%; }
