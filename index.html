@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="id" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ngonaroid Digital Store — Bisnis PPOB Masa Depan</title>
+  <meta name="description" content="Ngonaroid Digital Store: platform PPOB untuk jual pulsa, paket data, token PLN, bayar tagihan, top up e-wallet dan voucher game. Mulai bisnis digital dari satu genggaman.">
+  <meta name="theme-color" content="#07060f">
+  <meta property="og:title" content="Ngonaroid Digital Store — Bisnis PPOB Masa Depan">
+  <meta property="og:description" content="Jual pulsa, token PLN, bayar tagihan & top up e-wallet. Satu aplikasi, ratusan produk, cuan setiap hari.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Set day/night before first paint to avoid a flash of the wrong theme -->
+  <script>
+    (function () {
+      var mode = 'auto';
+      try { mode = localStorage.getItem('ngonaroid-mode') || 'auto'; } catch (e) {}
+      var q = new URLSearchParams(location.search).get('mode');
+      if (q) mode = q;
+      var h = new Date().getHours();
+      var t = mode === 'day' || mode === 'night' ? mode : (h >= 6 && h < 18 ? 'day' : 'night');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-data" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5z"/><path d="M12 8v6M9 11h6"/></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7V6a2 2 0 0 1 2-2h11v3"/><circle cx="16.5" cy="13.5" r="1.2"/></symbol>
+      <symbol id="i-game" viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18" cy="13.5" r=".6"/></symbol>
+      <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="m8 2 4 4 4-4"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m13 6-4 7h4l-2 5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></symbol>
+      <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="5" height="6" rx="1.5"/><rect x="17" y="14" width="5" height="6" rx="1.5"/></symbol>
+      <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6v4c0 1.7 2.7 3 6 3s6-1.3 6-3V6"/><path d="M9 13v4c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.7-2.7-3-6-3"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+      <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    </defs>
+  </svg>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <a class="skip" href="#main">Lewati ke konten</a>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a href="#top" class="brand" aria-label="Ngonaroid Digital Store — beranda">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M6 34V6l14 18V6M20 34l14-18v18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="bevel"/>
+        </svg>
+        <span class="brand__text">NGONAROID<small>DIGITAL STORE</small></span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#ppob">PPOB</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#demo">Demo</a>
+        <a href="#cuan">Hitung Cuan</a>
+        <a href="#cara">Cara Gabung</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav__hud">
+        <div class="hud-clock" aria-live="off">
+          <span class="hud-clock__dot"></span>
+          <span id="clock">--:--:--</span>
+        </div>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Ganti mode tampilan">
+          <svg class="ico"><use href="#i-auto"/></svg>
+          <span class="theme-btn__label" id="themeLabel">AUTO</span>
+        </button>
+        <button class="burger" id="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__scene" aria-hidden="true">
+        <div class="sky"></div>
+        <div class="stars"></div>
+        <div class="orb"></div>
+        <svg class="skyline skyline--far" id="skylineFar" preserveAspectRatio="xMidYMax slice"></svg>
+        <svg class="skyline skyline--near" id="skylineNear" preserveAspectRatio="xMidYMax slice"></svg>
+        <div class="ground"></div>
+      </div>
+
+      <div class="hero__inner container">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="blink">▮</span> <span id="greeting">SISTEM ONLINE</span> · PPOB NODE ID-01</p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="glitch" data-text="NGONAROID">NGONAROID</span>
+            <span class="hero__sub">DIGITAL STORE</span>
+          </h1>
+          <p class="hero__lead">
+            Jual <span class="typed" id="typed">Pulsa</span><span class="caret">_</span><br>
+            dari satu genggaman. Bisnis PPOB 24 jam untuk kamu, warungmu, dan komunitasmu.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary js-wa" href="#gabung">
+              <svg class="ico"><use href="#i-wa"/></svg> Daftar Jadi Mitra
+            </a>
+            <a class="btn btn--ghost" href="#demo">Coba Demo <svg class="ico"><use href="#i-arrow"/></svg></a>
+          </div>
+          <ul class="hero__chips">
+            <li>⚡ Transaksi otomatis</li>
+            <li>🕒 Online 24/7</li>
+            <li>💸 Tanpa toko fisik</li>
+          </ul>
+        </div>
+
+        <div class="hero__device">
+          <div class="device">
+            <div class="device__notch"></div>
+            <div class="device__head">
+              <span>NGN://LIVE_FEED</span>
+              <span class="pill">SIMULASI</span>
+            </div>
+            <div class="device__balance">
+              <small>Saldo Mitra</small>
+              <strong id="deviceBalance">Rp 2.500.000</strong>
+            </div>
+            <ul class="feed" id="feed" aria-label="Contoh transaksi (simulasi)"></ul>
+          </div>
+          <div class="device__shadow"></div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#ppob" aria-label="Gulir ke bawah"><span></span></a>
+    </section>
+
+    <!-- ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>PULSA ALL OPERATOR</span><span>PAKET DATA</span><span>TOKEN PLN</span><span>TAGIHAN PLN</span><span>BPJS KESEHATAN</span><span>PDAM</span><span>DANA</span><span>OVO</span><span>GOPAY</span><span>SHOPEEPAY</span><span>VOUCHER GAME</span><span>TV KABEL</span><span>INTERNET RUMAH</span><span>MULTIFINANCE</span><span>PBB</span>
+        <span>PULSA ALL OPERATOR</span><span>PAKET DATA</span><span>TOKEN PLN</span><span>TAGIHAN PLN</span><span>BPJS KESEHATAN</span><span>PDAM</span><span>DANA</span><span>OVO</span><span>GOPAY</span><span>SHOPEEPAY</span><span>VOUCHER GAME</span><span>TV KABEL</span><span>INTERNET RUMAH</span><span>MULTIFINANCE</span><span>PBB</span>
+      </div>
+    </div>
+
+    <!-- ================= APA ITU PPOB ================= -->
+    <section class="section" id="ppob" aria-labelledby="ppob-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">// 01 — APA ITU PPOB?</p>
+          <h2 id="ppob-title">Loket pembayaran, sekarang muat di <em>saku</em>.</h2>
+          <p class="section__lead">
+            <strong>PPOB (Payment Point Online Bank)</strong> adalah layanan loket pembayaran online:
+            kamu membantu orang di sekitarmu membeli pulsa, token listrik, membayar tagihan bulanan,
+            hingga top up e-wallet — dan kamu mendapat selisih harga dari setiap transaksi.
+          </p>
+        </header>
+
+        <div class="grid grid--3">
+          <article class="panel stat reveal">
+            <p class="stat__num"><span data-count="270" data-suffix="+">0</span><small>juta</small></p>
+            <h3>Penduduk Indonesia</h3>
+            <p>Pasar raksasa dengan kebutuhan rutin: pulsa, listrik, air, dan cicilan — setiap bulan, tanpa jeda.</p>
+          </article>
+          <article class="panel stat reveal">
+            <p class="stat__num"><span data-count="30">0</span><small>hari</small></p>
+            <h3>Kebutuhan berulang</h3>
+            <p>Tagihan datang tiap bulan dan pulsa habis tiap minggu. Pelanggan yang puas akan kembali lagi dan lagi.</p>
+          </article>
+          <article class="panel stat reveal">
+            <p class="stat__num"><span data-count="0">0</span><small>toko fisik</small></p>
+            <h3>Modal ringan</h3>
+            <p>Cukup HP dan saldo deposit. Cocok untuk warung, konter, ibu rumah tangga, mahasiswa, sampai karyawan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LAYANAN ================= -->
+    <section class="section section--alt" id="layanan" aria-labelledby="layanan-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">// 02 — KATALOG PRODUK</p>
+          <h2 id="layanan-title">Satu akun, <em>ratusan</em> produk digital.</h2>
+        </header>
+
+        <div class="filters reveal" role="tablist" aria-label="Filter kategori produk">
+          <button class="filter is-active" role="tab" aria-selected="true" data-filter="all">Semua</button>
+          <button class="filter" role="tab" aria-selected="false" data-filter="prabayar">Prabayar</button>
+          <button class="filter" role="tab" aria-selected="false" data-filter="tagihan">Tagihan</button>
+          <button class="filter" role="tab" aria-selected="false" data-filter="ewallet">E-Wallet</button>
+          <button class="filter" role="tab" aria-selected="false" data-filter="hiburan">Hiburan</button>
+        </div>
+
+        <div class="products" id="products">
+          <article class="product tilt" data-cat="prabayar">
+            <svg class="ico ico--lg"><use href="#i-phone"/></svg>
+            <h3>Pulsa Reguler</h3>
+            <p>Telkomsel, Indosat, XL, Axis, Tri, Smartfren, by.U.</p>
+            <span class="tag">Prabayar</span>
+          </article>
+          <article class="product tilt" data-cat="prabayar">
+            <svg class="ico ico--lg"><use href="#i-data"/></svg>
+            <h3>Paket Data</h3>
+            <p>Kuota harian, mingguan, bulanan untuk semua operator.</p>
+            <span class="tag">Prabayar</span>
+          </article>
+          <article class="product tilt" data-cat="prabayar">
+            <svg class="ico ico--lg"><use href="#i-bolt"/></svg>
+            <h3>Token PLN</h3>
+            <p>Token listrik prabayar, nomor token terkirim otomatis.</p>
+            <span class="tag">Prabayar</span>
+          </article>
+          <article class="product tilt" data-cat="tagihan">
+            <svg class="ico ico--lg"><use href="#i-receipt"/></svg>
+            <h3>Tagihan PLN</h3>
+            <p>Bayar listrik pascabayar dengan cek tagihan instan.</p>
+            <span class="tag">Tagihan</span>
+          </article>
+          <article class="product tilt" data-cat="tagihan">
+            <svg class="ico ico--lg"><use href="#i-shield"/></svg>
+            <h3>BPJS Kesehatan</h3>
+            <p>Iuran BPJS per bulan untuk satu keluarga sekaligus.</p>
+            <span class="tag">Tagihan</span>
+          </article>
+          <article class="product tilt" data-cat="tagihan">
+            <svg class="ico ico--lg"><use href="#i-drop"/></svg>
+            <h3>PDAM</h3>
+            <p>Tagihan air PDAM di berbagai kota dan kabupaten.</p>
+            <span class="tag">Tagihan</span>
+          </article>
+          <article class="product tilt" data-cat="ewallet">
+            <svg class="ico ico--lg"><use href="#i-wallet"/></svg>
+            <h3>Top Up E-Wallet</h3>
+            <p>DANA, OVO, GoPay, ShopeePay, LinkAja.</p>
+            <span class="tag">E-Wallet</span>
+          </article>
+          <article class="product tilt" data-cat="hiburan">
+            <svg class="ico ico--lg"><use href="#i-game"/></svg>
+            <h3>Voucher Game</h3>
+            <p>Diamond, UC, dan voucher untuk game mobile & PC populer.</p>
+            <span class="tag">Hiburan</span>
+          </article>
+          <article class="product tilt" data-cat="hiburan">
+            <svg class="ico ico--lg"><use href="#i-tv"/></svg>
+            <h3>TV & Internet</h3>
+            <p>TV kabel berlangganan dan tagihan internet rumah.</p>
+            <span class="tag">Hiburan</span>
+          </article>
+          <article class="product tilt" data-cat="tagihan">
+            <svg class="ico ico--lg"><use href="#i-card"/></svg>
+            <h3>Multifinance</h3>
+            <p>Angsuran kredit motor, mobil, dan elektronik.</p>
+            <span class="tag">Tagihan</span>
+          </article>
+          <article class="product tilt" data-cat="tagihan">
+            <svg class="ico ico--lg"><use href="#i-home"/></svg>
+            <h3>PBB</h3>
+            <p>Pajak Bumi dan Bangunan di daerah yang didukung.</p>
+            <span class="tag">Tagihan</span>
+          </article>
+          <article class="product tilt" data-cat="hiburan ewallet">
+            <svg class="ico ico--lg"><use href="#i-ticket"/></svg>
+            <h3>Voucher Digital</h3>
+            <p>Voucher belanja, streaming, dan layanan digital lainnya.</p>
+            <span class="tag">Hiburan</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DEMO TERMINAL ================= -->
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">// 03 — SIMULASI TRANSAKSI</p>
+          <h2 id="demo-title">Rasakan transaksi dalam <em>3 detik</em>.</h2>
+          <p class="section__lead">Ketik nomor HP — operator terdeteksi otomatis. Ini hanya demo, tidak ada transaksi sungguhan.</p>
+        </header>
+
+        <div class="demo reveal">
+          <form class="panel demo__form" id="demoForm" novalidate>
+            <div class="field">
+              <label for="demoProduct">Produk</label>
+              <select id="demoProduct">
+                <option value="pulsa">Pulsa Reguler</option>
+                <option value="data">Paket Data</option>
+                <option value="pln">Token PLN</option>
+                <option value="dana">Top Up DANA</option>
+                <option value="ovo">Top Up OVO</option>
+                <option value="gopay">Top Up GoPay</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="demoTarget" id="demoTargetLabel">Nomor HP</label>
+              <div class="field__wrap">
+                <input id="demoTarget" inputmode="numeric" autocomplete="off" placeholder="0812 3456 7890" maxlength="16">
+                <span class="op-badge" id="opBadge" hidden></span>
+              </div>
+              <p class="field__hint" id="demoHint">Contoh: 0812…, 0857…, 0878…</p>
+            </div>
+            <fieldset class="field">
+              <legend>Nominal</legend>
+              <div class="nominals" id="nominals"></div>
+            </fieldset>
+            <button class="btn btn--primary btn--block" type="submit" id="demoSubmit">
+              <svg class="ico"><use href="#i-zap"/></svg> Proses Transaksi
+            </button>
+          </form>
+
+          <div class="terminal" aria-live="polite">
+            <div class="terminal__bar">
+              <span></span><span></span><span></span>
+              <p>ngonaroid@ppob-node:~</p>
+            </div>
+            <pre class="terminal__body" id="terminal"><span class="t-dim">Menunggu perintah… pilih produk dan isi nomor tujuan.</span>
+<span class="t-c2">$</span> <span class="caret">_</span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KALKULATOR CUAN ================= -->
+    <section class="section section--alt" id="cuan" aria-labelledby="cuan-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">// 04 — KALKULATOR CUAN</p>
+          <h2 id="cuan-title">Hitung potensi <em>penghasilanmu</em>.</h2>
+          <p class="section__lead">Geser angkanya sesuai kondisimu. Hasil di bawah adalah estimasi sederhana, bukan jaminan pendapatan.</p>
+        </header>
+
+        <div class="calc reveal">
+          <div class="panel calc__inputs">
+            <div class="range">
+              <div class="range__top"><label for="rTrx">Transaksi per hari</label><output id="oTrx">30</output></div>
+              <input type="range" id="rTrx" min="1" max="200" value="30">
+            </div>
+            <div class="range">
+              <div class="range__top"><label for="rMargin">Rata-rata untung per transaksi</label><output id="oMargin">Rp 1.500</output></div>
+              <input type="range" id="rMargin" min="250" max="5000" step="250" value="1500">
+            </div>
+            <div class="range">
+              <div class="range__top"><label for="rDays">Hari aktif per bulan</label><output id="oDays">26</output></div>
+              <input type="range" id="rDays" min="10" max="31" value="26">
+            </div>
+            <div class="presets">
+              <span>Profil cepat:</span>
+              <button type="button" data-preset="10,1000,26">Sampingan</button>
+              <button type="button" data-preset="40,1500,28">Warung</button>
+              <button type="button" data-preset="120,2000,30">Konter</button>
+            </div>
+          </div>
+
+          <div class="panel calc__out">
+            <p class="calc__label">Estimasi per bulan</p>
+            <p class="calc__big" id="outMonth">Rp 0</p>
+            <div class="meter"><span id="meter"></span></div>
+            <dl class="calc__rows">
+              <div><dt>Per hari</dt><dd id="outDay">Rp 0</dd></div>
+              <div><dt>Per tahun</dt><dd id="outYear">Rp 0</dd></div>
+              <div><dt>Transaksi / bulan</dt><dd id="outCount">0</dd></div>
+            </dl>
+            <a class="btn btn--primary btn--block js-wa" href="#gabung"><svg class="ico"><use href="#i-wa"/></svg> Mulai Sekarang</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KEUNGGULAN ================= -->
+    <section class="section" id="keunggulan" aria-labelledby="fitur-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">// 05 — KENAPA NGONAROID</p>
+          <h2 id="fitur-title">Dibangun untuk mitra yang ingin <em>tumbuh</em>.</h2>
+        </header>
+        <div class="grid grid--3 features">
+          <article class="panel feature reveal tilt">
+            <svg class="ico ico--lg"><use href="#i-zap"/></svg>
+            <h3>Proses Instan</h3>
+            <p>Transaksi diproses otomatis oleh sistem, status dan SN langsung tampil.</p>
+          </article>
+          <article class="panel feature reveal tilt">
+            <svg class="ico ico--lg"><use href="#i-clock"/></svg>
+            <h3>Online 24/7</h3>
+            <p>Server tidak pernah tidur. Layani pelanggan tengah malam sekalipun.</p>
+          </article>
+          <article class="panel feature reveal tilt">
+            <svg class="ico ico--lg"><use href="#i-coins"/></svg>
+            <h3>Harga Bersaing</h3>
+            <p>Harga modal kompetitif sehingga kamu bebas menentukan harga jual.</p>
+          </article>
+          <article class="panel feature reveal tilt">
+            <svg class="ico ico--lg"><use href="#i-lock"/></svg>
+            <h3>Saldo Aman</h3>
+            <p>Transaksi gagal? Saldo kembali otomatis ke akunmu.</p>
+          </article>
+          <article class="panel feature reveal tilt">
+            <svg class="ico ico--lg"><use href="#i-chart"/></svg>
+            <h3>Laporan Rapi</h3>
+            <p>Riwayat transaksi dan mutasi saldo tercatat jelas setiap hari.</p>
+          </article>
+          <article class="panel feature reveal tilt">
+            <svg class="ico ico--lg"><use href="#i-headset"/></svg>
+            <h3>CS Responsif</h3>
+            <p>Tim support siap membantu lewat WhatsApp bila ada kendala.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARA GABUNG ================= -->
+    <section class="section section--alt" id="cara" aria-labelledby="cara-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">// 06 — CARA GABUNG</p>
+          <h2 id="cara-title">Empat langkah menuju <em>online</em>.</h2>
+        </header>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__n"><b>01</b></span>
+            <h3>Daftar</h3>
+            <p>Hubungi admin via WhatsApp dan isi data singkat untuk membuat akun mitra.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__n"><b>02</b></span>
+            <h3>Isi Saldo</h3>
+            <p>Deposit saldo lewat transfer bank atau e-wallet, nominal sesuai kemampuan.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__n"><b>03</b></span>
+            <h3>Atur Harga</h3>
+            <p>Tentukan harga jual sendiri. Selisihnya adalah keuntunganmu.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__n"><b>04</b></span>
+            <h3>Mulai Jualan</h3>
+            <p>Tawarkan ke keluarga, tetangga, dan pelanggan. Transaksi jalan, cuan mengalir.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <header class="section__head reveal">
+          <p class="kicker">// 07 — FAQ</p>
+          <h2 id="faq-title">Pertanyaan yang sering <em>muncul</em>.</h2>
+        </header>
+        <div class="faq">
+          <details class="panel reveal" open>
+            <summary>Apa bedanya PPOB dengan konter pulsa biasa?</summary>
+            <p>Konter pulsa biasanya fokus ke pulsa dan paket data. PPOB mencakup jauh lebih banyak: token dan tagihan listrik, BPJS, PDAM, e-wallet, voucher game, hingga angsuran kredit — semuanya dari satu akun.</p>
+          </details>
+          <details class="panel reveal">
+            <summary>Berapa modal yang dibutuhkan?</summary>
+            <p>Modal utamanya adalah saldo deposit yang dipakai untuk bertransaksi. Kamu bisa mulai dari nominal kecil lalu menambah saldo seiring bertambahnya pelanggan. Hubungi admin untuk detail ketentuan terbaru.</p>
+          </details>
+          <details class="panel reveal">
+            <summary>Apakah saya perlu punya toko?</summary>
+            <p>Tidak. Semua transaksi dilakukan lewat HP, jadi kamu bisa berjualan dari rumah, kantor, kampus, atau sambil menjaga warung.</p>
+          </details>
+          <details class="panel reveal">
+            <summary>Bagaimana jika transaksi gagal?</summary>
+            <p>Jika transaksi gagal diproses, saldo yang terpotong akan dikembalikan ke akunmu. Tim support juga siap membantu bila ada kendala.</p>
+          </details>
+          <details class="panel reveal">
+            <summary>Kapan saya bisa bertransaksi?</summary>
+            <p>Sistem berjalan otomatis 24 jam. Sesekali ada jadwal pemeliharaan dari pihak biller (misalnya PLN di tengah malam), dan akan kami informasikan.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta" id="gabung" aria-labelledby="cta-title">
+      <div class="container cta__inner reveal">
+        <p class="kicker">// SIAP TERHUBUNG?</p>
+        <h2 id="cta-title" class="glitch" data-text="JADI MITRA SEKARANG">JADI MITRA SEKARANG</h2>
+        <p>Bergabunglah dengan jaringan Ngonaroid Digital Store dan mulai bisnis PPOB-mu hari ini.</p>
+        <a class="btn btn--primary btn--xl js-wa" href="#gabung">
+          <svg class="ico"><use href="#i-wa"/></svg> Chat Admin di WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="brand brand--sm">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M6 34V6l14 18V6M20 34l14-18v18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="bevel"/>
+        </svg>
+        <span class="brand__text">NGONAROID<small>DIGITAL STORE</small></span>
+      </a>
+      <p class="footer__note">Mode tampilan mengikuti jam di perangkatmu: siang pukul 06.00–17.59, malam pukul 18.00–05.59.</p>
+      <p class="footer__copy">© <span id="year">2026</span> Ngonaroid Digital Store. Semua merek dagang milik pemiliknya masing-masing.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
