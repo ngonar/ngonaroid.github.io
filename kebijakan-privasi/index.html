@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kebijakan Privasi — Ngonaroid</title>
+  <meta name="description" content="Data yang dikumpulkan aplikasi Ngonaroid, cara pemakaiannya, dan cara menghapus akun.">
+  <meta name="theme-color" content="#07060f">
+  <link rel="canonical" href="https://ngonaro.id/kebijakan-privasi/">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/legal.css">
+  <!-- Same day/night choice as the main page, before first paint. -->
+  <script>
+    (function () {
+      var mode = 'auto';
+      try { mode = localStorage.getItem('ngonaroid-mode') || 'auto'; } catch (e) {}
+      var h = new Date().getHours();
+      var t = mode === 'day' || mode === 'night' ? mode : (h >= 6 && h < 18 ? 'day' : 'night');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Lewati ke konten</a>
+  <header class="legal-top">
+    <div class="container legal-top__inner">
+      <a href="../" class="brand brand--sm" aria-label="Ngonaroid Digital Store — beranda">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M6 34V6l14 18V6M20 34l14-18v18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="bevel"/>
+        </svg>
+        <span class="brand__text">NGONAROID<small>DIGITAL STORE</small></span>
+      </a>
+      <a class="legal-top__back" href="../">&larr; Beranda</a>
+    </div>
+  </header>
+
+  <main id="main" class="legal">
+    <div class="container container--narrow">
+      <article class="legal__doc">
+        <h1>Kebijakan Privasi</h1>
+        <p class="legal__meta">Berlaku sejak 5 Desember 2026</p>
+
+        <p>Kebijakan ini menjelaskan data apa yang dikumpulkan oleh aplikasi <strong>Ngonaroid</strong> (Android) dan layanan Ngonaroid Digital Store, untuk apa data itu dipakai, kepada siapa dibagikan, dan bagaimana Anda bisa menghapusnya. Aplikasi Ngonaroid dipakai oleh mitra (reseller) untuk menjual pulsa, paket data, token listrik, voucher, dan membayar tagihan.</p>
+
+        <h2>1. Data yang kami kumpulkan</h2>
+        <p><strong>Data akun</strong></p>
+        <ul>
+          <li>Member ID, nama, dan nomor WhatsApp Anda.</li>
+          <li>PIN transaksi. PIN disimpan di server untuk memeriksa transaksi Anda, dan di HP Anda dalam penyimpanan terenkripsi.</li>
+          <li>Data undangan: nama dan nomor WhatsApp calon downline yang Anda undang.</li>
+        </ul>
+        <p><strong>Data perangkat</strong></p>
+        <ul>
+          <li>Nama/model HP, kunci publik perangkat yang dibuat di Android Keystore beserta bukti keasliannya (<em>key attestation</em>), versi aplikasi, dan waktu terakhir HP aktif. Data ini dipakai untuk memastikan hanya HP yang Anda daftarkan yang bisa masuk ke akun Anda.</li>
+        </ul>
+        <p><strong>Data transaksi</strong></p>
+        <ul>
+          <li>Produk yang dibeli, nomor tujuan atau ID pelanggan (misalnya nomor HP atau ID pelanggan PLN), nominal, harga, status, dan nomor seri (SN).</li>
+          <li>Tiket deposit saldo (nominal dan bank tujuan), mutasi saldo, komisi, serta harga jual (markup) untuk downline Anda.</li>
+        </ul>
+        <p><strong>Data teknis</strong></p>
+        <ul>
+          <li>Alamat IP dan catatan permintaan ke server, untuk keamanan dan penanganan gangguan.</li>
+        </ul>
+        <p><strong>Yang tidak kami kumpulkan:</strong> lokasi, kontak, foto, berkas, atau ID iklan. Aplikasi tidak menampilkan iklan dan tidak memakai layanan analitik atau pelacakan.</p>
+
+        <h2>2. Data yang disimpan di HP Anda</h2>
+        <p>Aplikasi menyimpan riwayat transaksi, Member ID terakhir, PIN, dan token sesi di HP Anda. PIN dan token sesi disimpan dalam penyimpanan terenkripsi Android. Kunci perangkat tidak pernah meninggalkan HP Anda. Saat Anda keluar dari akun, PIN, token sesi, dan kunci perangkat dihapus dari HP; riwayat transaksi tetap ada di HP sampai Anda menghapus data aplikasi atau meng-uninstall aplikasi.</p>
+
+        <h2>3. Untuk apa data dipakai</h2>
+        <ul>
+          <li>Menjalankan transaksi, deposit, dan pembayaran tagihan yang Anda minta.</li>
+          <li>Memverifikasi Anda saat daftar, masuk, ganti PIN, atau hapus akun, dengan kode OTP lewat WhatsApp.</li>
+          <li>Menjaga keamanan akun: mengenali HP yang terdaftar dan mencegah penyalahgunaan.</li>
+          <li>Membantu Anda lewat layanan pelanggan (CS).</li>
+          <li>Memenuhi kewajiban pencatatan keuangan.</li>
+        </ul>
+
+        <h2>4. Kepada siapa data dibagikan</h2>
+        <ul>
+          <li><strong>Penyedia produk dan tagihan</strong> (operator seluler, PLN, penyedia e-wallet, dan mitra pemasok kami) menerima produk dan nomor tujuan atau ID pelanggan, hanya untuk memproses transaksi.</li>
+          <li><strong>WhatsApp</strong> dipakai untuk mengirim kode OTP dan pemberitahuan ke nomor Anda.</li>
+          <li><strong>Upline Anda</strong> dapat melihat Member ID, nama, status, dan harga jual (markup) Anda, untuk mengatur harga jual downline-nya.</li>
+          <li><strong>Google Fonts</strong>: aplikasi dapat mengunduh huruf dari server Google, sehingga alamat IP HP Anda terlihat oleh Google.</li>
+        </ul>
+        <p>Kami tidak menjual data Anda dan tidak membagikannya untuk iklan. Data dapat diberikan kepada pihak berwenang bila diwajibkan oleh hukum.</p>
+
+        <h2>5. Keamanan</h2>
+        <p>Semua komunikasi antara aplikasi dan server memakai HTTPS (terenkripsi). Masuk ke akun memerlukan PIN dan kode OTP WhatsApp, dan setiap HP terdaftar memakai kunci perangkat yang disimpan di Android Keystore. Anda dapat melihat dan mengeluarkan HP yang masuk ke akun Anda di menu <strong>Akun › Perangkat</strong>.</p>
+
+        <h2>6. Penyimpanan dan penghapusan data</h2>
+        <p>Data akun disimpan selama akun Anda aktif. Anda bisa menghapus akun kapan saja:</p>
+        <ul>
+          <li><strong>Di aplikasi:</strong> menu <strong>Akun › Hapus akun</strong>, dengan PIN dan kode OTP WhatsApp.</li>
+          <li><strong>Tanpa aplikasi:</strong> ajukan di <a href="https://hth.ngonar.com/hapus-akun">hth.ngonar.com/hapus-akun</a>, atau hubungi CS.</li>
+        </ul>
+        <p>Akun langsung ditutup: tidak bisa lagi masuk atau bertransaksi, dan semua HP dikeluarkan. Setelah masa tenggang (saat ini 7 hari), data pribadi dihapus permanen, yaitu nama, PIN, nomor WhatsApp dan akun IM lain, data perangkat, data undangan, nama di riwayat transaksi, serta isi pesan. Sebelum masa tenggang berakhir, penghapusan masih bisa dibatalkan lewat CS.</p>
+        <p>Riwayat transaksi, mutasi saldo, komisi, dan catatan audit tetap disimpan untuk kewajiban pencatatan keuangan, hanya dengan Member ID dan tanpa nama atau nomor Anda.</p>
+        <p>Akun bisa dihapus bila saldo Rp0, tidak ada transaksi, deposit, atau komisi yang masih diproses, dan tidak lagi memiliki downline.</p>
+
+        <h2>7. Hak Anda</h2>
+        <p>Sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, Anda berhak meminta akses, perbaikan, dan penghapusan data pribadi Anda, serta menarik persetujuan. Hubungi kami lewat kontak di bawah.</p>
+
+        <h2>8. Anak-anak</h2>
+        <p>Layanan ini ditujukan untuk mitra usaha berusia 18 tahun ke atas dan tidak ditujukan untuk anak-anak.</p>
+
+        <h2>9. Perubahan kebijakan</h2>
+        <p>Kebijakan ini dapat diperbarui. Tanggal berlaku di bagian atas halaman akan diubah, dan perubahan penting akan diberitahukan di aplikasi atau lewat WhatsApp.</p>
+
+        <h2>10. Kontak</h2>
+        <p>Ngonaroid Digital Store — <a href="https://wa.me/6285921513950">WhatsApp admin +62 859-2151-3950</a>. Layanan pelanggan tersedia 24/7.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <nav class="footer__legal" aria-label="Dokumen legal">
+        <a href="../kebijakan-privasi/">Kebijakan Privasi</a>
+        <a href="../syarat-ketentuan/">Syarat &amp; Ketentuan</a>
+        <a href="https://hth.ngonar.com/hapus-akun">Hapus Akun</a>
+      </nav>
+      <p class="footer__copy">© 2026 Ngonaroid</p>
+    </div>
+  </footer>
+</body>
+</html>

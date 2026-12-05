@@ -1,0 +1,20 @@
+/* Kebijakan Privasi and Syarat & Ketentuan: readable long-form text on the site's theme. */
+.legal-top { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); }
+.legal-top__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--nav-h); }
+.legal-top__back { font-family: var(--font-mono); font-size: .9rem; color: var(--c2); text-decoration: none; }
+.legal-top__back:hover { text-decoration: underline; }
+.legal { padding: clamp(40px, 7vw, 80px) 0; }
+.legal__doc { background: var(--surface); border: 1px solid var(--line); padding: clamp(22px, 4vw, 44px); }
+.legal h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); color: var(--text); }
+.legal__meta { margin: 10px 0 0; font-family: var(--font-mono); font-size: .85rem; color: var(--muted); }
+.legal h2 { margin: 34px 0 10px; font-size: 1.05rem; color: var(--c2); }
+.legal p, .legal li { font-size: 1.08rem; line-height: 1.65; color: var(--text); }
+.legal p { margin: 10px 0; }
+.legal ul { margin: 8px 0; padding-left: 1.3em; }
+.legal li { margin: 5px 0; }
+.legal a { color: var(--c2); }
+.legal strong { color: var(--text); }
+.legal__note { margin-top: 30px; padding: 14px 16px; border-left: 3px solid var(--c1); background: color-mix(in srgb, var(--c1) 8%, transparent); }
+.footer__legal { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; font-size: .95rem; }
+.footer__legal a { color: var(--muted); }
+.footer__legal a:hover { color: var(--c2); }
