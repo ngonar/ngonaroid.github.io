@@ -512,6 +512,14 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .footer__social a { display: grid; place-items: center; width: 42px; height: 42px; color: var(--muted); border: 1px solid var(--line); transition: color .2s, border-color .2s, box-shadow .2s; }
 .footer__social a:hover { color: var(--c1); border-color: var(--c1); box-shadow: 0 0 calc(14px * var(--glow)) color-mix(in srgb, var(--c1) 50%, transparent); }
 
+/* contact */
+.cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.cta p.cta__mail { font-family: var(--font-mono); font-size: 1rem; margin-top: -6px; }
+.cta__mail a, .footer__mail { color: var(--c2); text-decoration: none; border-bottom: 1px dashed currentColor; }
+.cta__mail a:hover, .footer__mail:hover { color: var(--c1); }
+.footer__mail { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: .95rem; border-bottom: 0; }
+.footer__mail .ico { width: 18px; height: 18px; }
+
 /* footer */
 .footer { padding: 40px 0; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 85%, transparent); }
 .footer__inner { display: grid; gap: 14px; justify-items: center; text-align: center; }
@@ -602,6 +610,8 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
   .app__meta div:nth-child(3) { border-left: 0; }
   .app__meta div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .app__qr { flex-direction: column; text-align: center; }
+  .cta__actions { width: 100%; }
+  .cta__actions .btn { flex: 1 1 100%; }
   .terminal { min-height: 340px; }
   .terminal__body { font-size: .88rem; }
   .skyline--far { height: 34%; }

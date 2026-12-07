@@ -55,6 +55,7 @@
       <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></symbol>
       <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
       <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6.5 9 6.5 9-6.5"/></symbol>
       <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2z"/></symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></symbol>
       <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9v6l5-3z" fill="currentColor"/></symbol>
@@ -571,9 +572,15 @@
         <p class="kicker">// SIAP TERHUBUNG?</p>
         <h2 id="cta-title" class="glitch" data-text="JADI MITRA SEKARANG">JADI MITRA SEKARANG</h2>
         <p>Bergabunglah dengan jaringan Ngonaroid Digital Store dan mulai bisnis PPOB-mu hari ini.</p>
-        <a class="btn btn--primary btn--xl js-wa" href="#gabung">
-          <svg class="ico"><use href="#i-wa"/></svg> Chat Admin di WhatsApp
-        </a>
+        <div class="cta__actions">
+          <a class="btn btn--primary btn--xl js-wa" href="#gabung">
+            <svg class="ico"><use href="#i-wa"/></svg> Chat Admin di WhatsApp
+          </a>
+          <a class="btn btn--ghost btn--xl" href="mailto:cs@ngonaro.id?subject=Info%20Mitra%20Ngonaroid">
+            <svg class="ico"><use href="#i-mail"/></svg> Kirim Email
+          </a>
+        </div>
+        <p class="cta__mail">atau email ke <a href="mailto:cs@ngonaro.id">cs@ngonaro.id</a></p>
 
         <div class="social" id="sosmed">
           <p class="social__title">Ikuti Ngonaroid di media sosial</p>
@@ -613,6 +620,7 @@
         <a href="https://www.instagram.com/ngonaroid/" target="_blank" rel="noopener" aria-label="Instagram Ngonaroid (@ngonaroid)"><svg class="ico"><use href="#i-instagram"/></svg></a>
       </nav>
       <p class="footer__note">Operasional CS 24/7</p>
+      <a class="footer__mail" href="mailto:cs@ngonaro.id"><svg class="ico"><use href="#i-mail"/></svg> cs@ngonaro.id</a>
       <nav class="footer__legal" aria-label="Dokumen legal">
         <a href="kebijakan-privasi/">Kebijakan Privasi</a>
         <a href="syarat-ketentuan/">Syarat &amp; Ketentuan</a>
