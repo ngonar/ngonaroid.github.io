@@ -436,18 +436,13 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .app__icon { width: 64px; height: 64px; flex: none; display: grid; place-items: center; border-radius: 16px; background: linear-gradient(135deg, var(--c1), color-mix(in srgb, var(--c1) 35%, var(--c2))); color: #fff; box-shadow: 0 0 calc(22px * var(--glow)) color-mix(in srgb, var(--c1) 60%, transparent); }
 .app__icon svg { width: 36px; height: 36px; }
 .app__sub { color: var(--muted); font-weight: 600; }
-.app__ver { margin-left: auto; align-self: flex-start; }
+.app__ver { margin-left: auto; align-self: flex-start; white-space: nowrap; }
 .app__meta { margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); }
 .app__meta div { padding: 12px 10px; text-align: center; }
 .app__meta div + div { border-left: 1px solid var(--line); }
 .app__meta dt { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .app__meta dd { margin: 4px 0 0; font-family: var(--font-display); font-weight: 700; font-size: .92rem; color: var(--c2); }
 .app__note { margin-top: -10px; text-align: center; font-size: .95rem; color: var(--muted); }
-.app__hash summary { cursor: pointer; font-family: var(--font-mono); font-size: .85rem; color: var(--c2); letter-spacing: .06em; }
-.app__hash-row { display: flex; gap: 8px; align-items: stretch; margin-top: 10px; }
-.app__hash code { flex: 1; min-width: 0; padding: 8px 10px; font: .8rem/1.4 var(--font-mono); word-break: break-all; color: var(--text); background: color-mix(in srgb, var(--bg) 70%, transparent); border: 1px dashed var(--line); }
-.app__copy { font-family: var(--font-mono); font-size: .8rem; cursor: pointer; padding: 0 14px; background: transparent; color: var(--c1); border: 1px solid var(--c1); transition: all .2s; }
-.app__copy:hover { background: var(--c1); color: var(--on-c1); }
 .app__side { display: grid; gap: 24px; }
 .app__qr { display: flex; align-items: center; gap: 20px; }
 .app__qr p { color: var(--muted); font-weight: 500; }
@@ -683,6 +678,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
   .app__meta div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .app__qr { flex-direction: column; text-align: center; }
   .kflow, .kbenefits { grid-template-columns: 1fr; }
+  .app__ver { display: none; }
   .cta__actions { width: 100%; }
   .cta__actions .btn { flex: 1 1 100%; }
   .terminal { min-height: 340px; }

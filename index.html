@@ -57,6 +57,7 @@
       <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6.5 9 6.5 9-6.5"/></symbol>
       <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 3.5v17l15-8.5z"/></symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></symbol>
       <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9v6l5-3z" fill="currentColor"/></symbol>
       <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></symbol>
@@ -133,7 +134,7 @@
             <a class="btn btn--primary js-wa" href="#gabung">
               <svg class="ico"><use href="#i-wa"/></svg> Daftar Jadi Mitra
             </a>
-            <a class="btn btn--ghost" href="#aplikasi"><svg class="ico"><use href="#i-download"/></svg> Download APK</a>
+            <a class="btn btn--ghost" href="#aplikasi"><svg class="ico"><use href="#i-download"/></svg> Download Aplikasi</a>
           </div>
           <ul class="hero__chips">
             <li>⚡ Transaksi otomatis</li>
@@ -435,15 +436,13 @@
       </div>
     </section>
 
-    <!-- ================= APLIKASI / DOWNLOAD APK =================
-         To publish a new version: create a GitHub Release with the APK attached,
-         then update the href, version, size, Android minimum and SHA-256 below. -->
+    <!-- ================= APLIKASI (Google Play) ================= -->
     <section class="section section--alt" id="aplikasi" aria-labelledby="app-title">
       <div class="container">
         <header class="section__head reveal">
           <p class="kicker">// 06 — APLIKASI ANDROID</p>
           <h2 id="app-title">Loketmu, kini dalam <em>satu aplikasi</em>.</h2>
-          <p class="section__lead">Unduh aplikasi <strong>Ngonaroid</strong> untuk bertransaksi sebagai mitra Ngonaroid Digital Store: isi pulsa, bayar tagihan, cek saldo, dan pantau riwayat transaksi langsung dari HP Android.</p>
+          <p class="section__lead">Unduh aplikasi <strong>Ngonaroid</strong> di Google Play untuk bertransaksi sebagai mitra Ngonaroid Digital Store: isi pulsa, bayar tagihan, cek saldo, dan pantau riwayat transaksi langsung dari HP Android.</p>
         </header>
 
         <div class="app">
@@ -453,46 +452,37 @@
                 <svg viewBox="0 0 40 40"><path d="M6 34V6l14 18V6M20 34l14-18v18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="bevel"/></svg>
               </div>
               <div>
-                <h3>Ngonaroid</h3>
+                <h3>Ngonaroid Store</h3>
                 <p class="app__sub">Aplikasi mitra · Android</p>
               </div>
-              <span class="pill app__ver">v0.5.1</span>
+              <span class="pill app__ver">GOOGLE PLAY</span>
             </div>
 
             <dl class="app__meta">
-              <div><dt>Versi</dt><dd>0.5.1</dd></div>
-              <div><dt>Ukuran</dt><dd>±55 MB</dd></div>
+              <div><dt>Harga</dt><dd>Gratis</dd></div>
+              <div><dt>Platform</dt><dd>Android</dd></div>
               <div><dt>Minimal</dt><dd>Android 7.0</dd></div>
-              <div><dt>Format</dt><dd>APK</dd></div>
+              <div><dt>Update</dt><dd>Otomatis</dd></div>
             </dl>
 
-            <a class="btn btn--primary btn--block btn--xl" id="apkLink"
-               href="https://github.com/ngonar/ngonaroid.github.io/releases/download/v0.5.1/ngonaroid-v0.5.1.apk"
-               download>
-              <svg class="ico"><use href="#i-download"/></svg> Download APK
+            <a class="btn btn--primary btn--block btn--xl" id="appLink"
+               href="https://play.google.com/store/apps/details?id=com.ngonar.ngonaroid"
+               target="_blank" rel="noopener">
+              <svg class="ico"><use href="#i-play"/></svg> Download di Google Play
             </a>
-            <p class="app__note">Gratis. Unduh hanya dari situs resmi ini atau dari admin kami.</p>
-
-            <details class="app__hash">
-              <summary>Verifikasi file (SHA-256)</summary>
-              <div class="app__hash-row">
-                <code id="apkHash">48bd01a95baf1eec5916fb3628cbb1b07e7bf246b13646e23141af2a971cf75e</code>
-                <button type="button" class="app__copy" id="copyHash">Salin</button>
-              </div>
-            </details>
+            <p class="app__note">Pembaruan aplikasi otomatis lewat Google Play.</p>
           </div>
 
           <div class="app__side">
             <div class="panel app__qr reveal">
-              <div class="qr" id="apkQr" role="img" aria-label="Kode QR untuk mengunduh APK Ngonaroid"></div>
-              <p><strong>Buka di komputer?</strong> Pindai kode QR ini dengan kamera HP Android-mu untuk langsung mengunduh.</p>
+              <div class="qr" id="appQr" role="img" aria-label="Kode QR menuju halaman Ngonaroid Store di Google Play"></div>
+              <p><strong>Buka di komputer?</strong> Pindai kode QR ini dengan kamera HP Android-mu untuk membuka Ngonaroid Store di Google Play.</p>
             </div>
 
             <ol class="panel install reveal">
-              <li><b>Unduh</b> file APK melalui tombol <i>Download APK</i>.</li>
-              <li><b>Buka</b> file dari notifikasi atau folder <i>Download</i>.</li>
-              <li>Jika diminta, <b>izinkan</b> “Instal aplikasi tidak dikenal” untuk browser atau file manager.</li>
-              <li><b>Instal</b>, buka Ngonaroid, lalu masuk dengan akun mitra dari admin.</li>
+              <li><b>Buka</b> Google Play lewat tombol <i>Download di Google Play</i>, atau cari “Ngonaroid Store”.</li>
+              <li>Ketuk <b>Instal</b> dan tunggu sampai selesai.</li>
+              <li><b>Buka</b> aplikasi Ngonaroid, lalu masuk dengan akun mitra dari admin.</li>
             </ol>
           </div>
         </div>
@@ -653,8 +643,8 @@
             <p>Mode Kios mengubah HP atau tablet Android menjadi mesin layan-mandiri seperti <i>vending machine</i>. Pelanggan memilih produk dan memasukkan nomor tujuan sendiri, lalu membayar dengan QRIS. Setelah pembayaran diterima, transaksi diproses otomatis. <a href="#kios">Lihat simulasinya</a>.</p>
           </details>
           <details class="panel reveal">
-            <summary>Kenapa aplikasinya tidak ada di Play Store?</summary>
-            <p>Saat ini aplikasi Ngonaroid dibagikan langsung dalam bentuk file APK lewat <a href="#aplikasi">halaman unduhan</a> ini. Android mungkin menampilkan peringatan karena aplikasi dipasang dari luar Play Store. Itu wajar, selama file diunduh dari situs resmi ini. Kamu juga bisa mencocokkan kode SHA-256 yang tertera.</p>
+            <summary>Di mana saya bisa mengunduh aplikasinya?</summary>
+            <p>Aplikasi Ngonaroid tersedia di Google Play. Cari “Ngonaroid Store” atau buka langsung lewat <a href="https://play.google.com/store/apps/details?id=com.ngonar.ngonaroid" target="_blank" rel="noopener">tautan Google Play ini</a>. Pembaruan aplikasi akan masuk otomatis.</p>
           </details>
           <details class="panel reveal">
             <summary>Kapan saya bisa bertransaksi?</summary>
