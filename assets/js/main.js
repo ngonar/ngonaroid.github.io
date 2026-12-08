@@ -564,6 +564,60 @@
   }
 
   /* =========================================================
+     MODE KIOS demo (vending-machine style, QRIS)
+     ========================================================= */
+  const kScreen = $('#kioskScreen');
+  if (kScreen) {
+    const kStates = $$('.kstate', kScreen);
+    const kQr = $('#kQr');
+    let kTimer = 0, kAuto = 0, kQrObj = null;
+    const show = name => kStates.forEach(st => st.classList.toggle('is-active', st.dataset.state === name));
+    const stopTimers = () => { clearInterval(kTimer); clearTimeout(kAuto); };
+    const reset = () => { stopTimers(); show('menu'); };
+    let current = null;
+
+    $$('.kitem', kScreen).forEach(btn => btn.addEventListener('click', () => {
+      current = { name: btn.dataset.name, price: Number(btn.dataset.price), kind: btn.dataset.kind };
+      $('#kName').textContent = current.name;
+      $('#kAmount').textContent = rupiah.format(current.price);
+      // Demo QR: encodes a plain notice, never a payable QRIS string.
+      const text = `CONTOH QRIS NGONAROID - BUKAN PEMBAYARAN SUNGGUHAN - ${current.name}`;
+      if (typeof window.QRCode === 'function') {
+        if (!kQrObj) {
+          kQrObj = new window.QRCode(kQr, { text, width: 140, height: 140, colorDark: '#07060f', colorLight: '#ffffff', correctLevel: window.QRCode.CorrectLevel.M });
+        } else {
+          kQrObj.makeCode(text);
+        }
+        kQr.removeAttribute('title');
+      }
+      show('pay');
+      let left = 120;
+      const tEl = $('#kTimer');
+      const fmt = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
+      tEl.textContent = fmt(left);
+      stopTimers();
+      kTimer = setInterval(() => { left--; tEl.textContent = fmt(Math.max(left, 0)); if (left <= 0) reset(); }, 1000);
+      $('#kPaid').focus({ preventScroll: true });
+    }));
+
+    $('#kCancel').addEventListener('click', reset);
+    $('#kPaid').addEventListener('click', () => {
+      if (!current) return;
+      stopTimers();
+      show('wait');
+      setTimeout(() => {
+        const isToken = current.kind === 'token';
+        $('#kDoneName').textContent = current.name;
+        $('#kCodeLabel').textContent = isToken ? 'TOKEN LISTRIK' : 'SN';
+        $('#kCode').textContent = isToken ? digits(20).match(/.{4}/g).join('-') : digits(16);
+        show('done');
+        kAuto = setTimeout(reset, 10000);
+      }, reduceMotion ? 300 : 1600);
+    });
+    $('#kDone').addEventListener('click', reset);
+  }
+
+  /* =========================================================
      PROFIT CALCULATOR
      ========================================================= */
   const rTrx = $('#rTrx'), rMargin = $('#rMargin'), rDays = $('#rDays');

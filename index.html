@@ -85,6 +85,7 @@
         <a href="#demo">Demo</a>
         <a href="#cuan">Hitung Cuan</a>
         <a href="#aplikasi">Aplikasi</a>
+        <a href="#kios">Mode Kios</a>
         <a href="#cara">Cara Gabung</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -164,8 +165,8 @@
     <!-- ticker -->
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
-        <span>PULSA ALL OPERATOR</span><span>PAKET DATA</span><span>TOKEN PLN</span><span>TAGIHAN PLN</span><span>BPJS KESEHATAN</span><span>PDAM</span><span>DANA</span><span>OVO</span><span>GOPAY</span><span>SHOPEEPAY</span><span>VOUCHER GAME</span><span>TV KABEL</span><span>INTERNET RUMAH</span><span>MULTIFINANCE</span><span>PBB</span>
-        <span>PULSA ALL OPERATOR</span><span>PAKET DATA</span><span>TOKEN PLN</span><span>TAGIHAN PLN</span><span>BPJS KESEHATAN</span><span>PDAM</span><span>DANA</span><span>OVO</span><span>GOPAY</span><span>SHOPEEPAY</span><span>VOUCHER GAME</span><span>TV KABEL</span><span>INTERNET RUMAH</span><span>MULTIFINANCE</span><span>PBB</span>
+        <span>PULSA ALL OPERATOR</span><span>PAKET DATA</span><span>TOKEN PLN</span><span>TAGIHAN PLN</span><span>BPJS KESEHATAN</span><span>PDAM</span><span>DANA</span><span>OVO</span><span>GOPAY</span><span>SHOPEEPAY</span><span>VOUCHER GAME</span><span>TV KABEL</span><span>INTERNET RUMAH</span><span>MULTIFINANCE</span><span>PBB</span><span>MODE KIOS QRIS</span>
+        <span>PULSA ALL OPERATOR</span><span>PAKET DATA</span><span>TOKEN PLN</span><span>TAGIHAN PLN</span><span>BPJS KESEHATAN</span><span>PDAM</span><span>DANA</span><span>OVO</span><span>GOPAY</span><span>SHOPEEPAY</span><span>VOUCHER GAME</span><span>TV KABEL</span><span>INTERNET RUMAH</span><span>MULTIFINANCE</span><span>PBB</span><span>MODE KIOS QRIS</span>
       </div>
     </div>
 
@@ -498,11 +499,104 @@
       </div>
     </section>
 
-    <!-- ================= CARA GABUNG ================= -->
-    <section class="section" id="cara" aria-labelledby="cara-title">
+    <!-- ================= MODE KIOS ================= -->
+    <section class="section" id="kios" aria-labelledby="kios-title">
       <div class="container">
         <header class="section__head reveal">
-          <p class="kicker">// 07 — CARA GABUNG</p>
+          <p class="kicker">// 07 — MODE KIOS</p>
+          <h2 id="kios-title">Tokomu jadi <em>mesin swalayan</em> 24 jam.</h2>
+          <p class="section__lead">Dengan <strong>Mode Kios</strong> di aplikasi Ngonaroid, HP atau tablet Android berubah menjadi mesin layan-mandiri, seperti <i>vending machine</i>. Pelanggan memilih produk sendiri, membayar dengan <strong>QRIS</strong>, dan produk langsung terkirim, tanpa harus menunggu dilayani.</p>
+        </header>
+
+        <div class="kios">
+          <!-- interactive kiosk demo -->
+          <div class="kiosk reveal" aria-label="Simulasi Mode Kios">
+            <div class="kiosk__top">
+              <span class="kiosk__brand">NGONAROID<small>MODE KIOS</small></span>
+              <span class="pill">DEMO</span>
+            </div>
+            <div class="kiosk__screen" id="kioskScreen" aria-live="polite">
+              <!-- menu -->
+              <div class="kstate is-active" data-state="menu">
+                <p class="kstate__title">Pilih produk</p>
+                <div class="kgrid">
+                  <button type="button" class="kitem" data-name="Pulsa 10rb" data-price="11500" data-kind="sn"><svg class="ico"><use href="#i-phone"/></svg><b>Pulsa 10rb</b><small>Rp 11.500</small></button>
+                  <button type="button" class="kitem" data-name="Token PLN 20rb" data-price="22000" data-kind="token"><svg class="ico"><use href="#i-bolt"/></svg><b>Token PLN 20rb</b><small>Rp 22.000</small></button>
+                  <button type="button" class="kitem" data-name="Data 3GB / 7 hari" data-price="25000" data-kind="sn"><svg class="ico"><use href="#i-data"/></svg><b>Data 3GB</b><small>Rp 25.000</small></button>
+                  <button type="button" class="kitem" data-name="Top Up DANA 50rb" data-price="51500" data-kind="sn"><svg class="ico"><use href="#i-wallet"/></svg><b>DANA 50rb</b><small>Rp 51.500</small></button>
+                </div>
+                <p class="kstate__hint">Ketuk produk untuk mencoba</p>
+              </div>
+              <!-- pay -->
+              <div class="kstate" data-state="pay">
+                <p class="kstate__title">Scan QRIS untuk bayar</p>
+                <p class="kpay__name" id="kName">—</p>
+                <div class="kqr" id="kQr" role="img" aria-label="Contoh kode QRIS (bukan pembayaran sungguhan)"></div>
+                <p class="kpay__amount" id="kAmount">Rp 0</p>
+                <p class="kpay__timer">Berlaku <span id="kTimer">02:00</span></p>
+                <div class="kbtns">
+                  <button type="button" class="btn btn--primary" id="kPaid">Simulasikan Bayar</button>
+                  <button type="button" class="kbtn-link" id="kCancel">Batal</button>
+                </div>
+              </div>
+              <!-- processing -->
+              <div class="kstate" data-state="wait">
+                <div class="kspin" aria-hidden="true"></div>
+                <p class="kstate__title">Pembayaran diterima</p>
+                <p class="kstate__hint">Memproses transaksi…</p>
+              </div>
+              <!-- done -->
+              <div class="kstate" data-state="done">
+                <div class="kcheck" aria-hidden="true">✔</div>
+                <p class="kstate__title">Transaksi sukses!</p>
+                <p class="kpay__name" id="kDoneName">—</p>
+                <p class="kcode"><span id="kCodeLabel">SN</span><b id="kCode">—</b></p>
+                <button type="button" class="btn btn--ghost" id="kDone">Selesai</button>
+              </div>
+            </div>
+            <div class="kiosk__base">
+              <span class="kiosk__qris">QRIS</span>
+              <span class="kiosk__slot"></span>
+            </div>
+          </div>
+
+          <div class="kios__info">
+            <ol class="kflow reveal">
+              <li><b>Pilih produk</b><span>Pelanggan memilih pulsa, paket data, token PLN, e-wallet, atau voucher di layar.</span></li>
+              <li><b>Masukkan nomor</b><span>Ketik nomor HP atau ID pelanggan tujuan.</span></li>
+              <li><b>Scan &amp; bayar QRIS</b><span>Bayar pakai e-wallet atau mobile banking apa pun yang mendukung QRIS.</span></li>
+              <li><b>Langsung terkirim</b><span>Produk diproses otomatis. SN atau token tampil di layar.</span></li>
+            </ol>
+
+            <div class="grid kbenefits">
+              <article class="panel reveal">
+                <svg class="ico ico--lg"><use href="#i-clock"/></svg>
+                <h3>Jualan tanpa ditunggui</h3>
+                <p>Toko tetap melayani saat kamu sibuk, istirahat, atau melayani pembeli lain.</p>
+              </article>
+              <article class="panel reveal">
+                <svg class="ico ico--lg"><use href="#i-card"/></svg>
+                <h3>Tanpa uang tunai</h3>
+                <p>Pembayaran lewat QRIS, jadi tidak perlu menyiapkan kembalian.</p>
+              </article>
+              <article class="panel reveal">
+                <svg class="ico ico--lg"><use href="#i-home"/></svg>
+                <h3>Pasang di mana saja</h3>
+                <p>Cocok untuk warung, konter, kantin, kos, kampus, sampai lobi kantor.</p>
+              </article>
+            </div>
+
+            <p class="kios__setup reveal">Cukup aktifkan <b>Mode Kios</b> di aplikasi Ngonaroid, lalu letakkan HP atau tablet di meja kasir atau standing holder. <a href="#aplikasi">Download aplikasinya</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARA GABUNG ================= -->
+    <section class="section section--alt" id="cara" aria-labelledby="cara-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">// 08 — CARA GABUNG</p>
           <h2 id="cara-title">Empat langkah menuju <em>online</em>.</h2>
         </header>
         <ol class="steps">
@@ -531,10 +625,10 @@
     </section>
 
     <!-- ================= FAQ ================= -->
-    <section class="section section--alt" id="faq" aria-labelledby="faq-title">
+    <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container container--narrow">
         <header class="section__head reveal">
-          <p class="kicker">// 08 — FAQ</p>
+          <p class="kicker">// 09 — FAQ</p>
           <h2 id="faq-title">Pertanyaan yang sering <em>muncul</em>.</h2>
         </header>
         <div class="faq">
@@ -553,6 +647,10 @@
           <details class="panel reveal">
             <summary>Bagaimana jika transaksi gagal?</summary>
             <p>Jika transaksi gagal diproses, saldo yang terpotong akan dikembalikan ke akunmu. Tim support juga siap membantu bila ada kendala.</p>
+          </details>
+          <details class="panel reveal">
+            <summary>Apa itu Mode Kios?</summary>
+            <p>Mode Kios mengubah HP atau tablet Android menjadi mesin layan-mandiri seperti <i>vending machine</i>. Pelanggan memilih produk dan memasukkan nomor tujuan sendiri, lalu membayar dengan QRIS. Setelah pembayaran diterima, transaksi diproses otomatis. <a href="#kios">Lihat simulasinya</a>.</p>
           </details>
           <details class="panel reveal">
             <summary>Kenapa aplikasinya tidak ada di Play Store?</summary>
