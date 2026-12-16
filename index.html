@@ -83,10 +83,10 @@
       <nav class="nav__links" id="navLinks" aria-label="Navigasi utama">
         <a href="#ppob">PPOB</a>
         <a href="#layanan">Layanan</a>
-        <a href="#demo">Demo</a>
-        <a href="#cuan">Hitung Cuan</a>
+        <a href="#harga">Harga</a>
         <a href="#aplikasi">Aplikasi</a>
         <a href="#kios">Mode Kios</a>
+        <a href="#bayar">Pembayaran</a>
         <a href="#cara">Cara Gabung</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -166,8 +166,8 @@
     <!-- ticker -->
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
-        <span>PULSA ALL OPERATOR</span><span>PAKET DATA</span><span>TOKEN PLN</span><span>TAGIHAN PLN</span><span>BPJS KESEHATAN</span><span>PDAM</span><span>DANA</span><span>OVO</span><span>GOPAY</span><span>SHOPEEPAY</span><span>VOUCHER GAME</span><span>TV KABEL</span><span>INTERNET RUMAH</span><span>MULTIFINANCE</span><span>PBB</span><span>MODE KIOS QRIS</span>
-        <span>PULSA ALL OPERATOR</span><span>PAKET DATA</span><span>TOKEN PLN</span><span>TAGIHAN PLN</span><span>BPJS KESEHATAN</span><span>PDAM</span><span>DANA</span><span>OVO</span><span>GOPAY</span><span>SHOPEEPAY</span><span>VOUCHER GAME</span><span>TV KABEL</span><span>INTERNET RUMAH</span><span>MULTIFINANCE</span><span>PBB</span><span>MODE KIOS QRIS</span>
+        <span>PULSA ALL OPERATOR</span><span>PAKET DATA</span><span>TOKEN PLN</span><span>TAGIHAN PLN</span><span>BPJS KESEHATAN</span><span>PDAM</span><span>DANA</span><span>OVO</span><span>GOPAY</span><span>SHOPEEPAY</span><span>VOUCHER GAME</span><span>TV KABEL</span><span>INTERNET RUMAH</span><span>PBB</span><span>MODE KIOS QRIS</span>
+        <span>PULSA ALL OPERATOR</span><span>PAKET DATA</span><span>TOKEN PLN</span><span>TAGIHAN PLN</span><span>BPJS KESEHATAN</span><span>PDAM</span><span>DANA</span><span>OVO</span><span>GOPAY</span><span>SHOPEEPAY</span><span>VOUCHER GAME</span><span>TV KABEL</span><span>INTERNET RUMAH</span><span>PBB</span><span>MODE KIOS QRIS</span>
       </div>
     </div>
 
@@ -188,7 +188,7 @@
           <article class="panel stat reveal">
             <p class="stat__num"><span data-count="270" data-suffix="+">0</span><small>juta</small></p>
             <h3>Penduduk Indonesia</h3>
-            <p>Pasar raksasa dengan kebutuhan rutin: pulsa, listrik, air, dan cicilan — setiap bulan, tanpa jeda.</p>
+            <p>Pasar raksasa dengan kebutuhan rutin: pulsa, listrik, air, dan internet — setiap bulan, tanpa jeda.</p>
           </article>
           <article class="panel stat reveal">
             <p class="stat__num"><span data-count="30">0</span><small>hari</small></p>
@@ -276,12 +276,6 @@
             <span class="tag">Hiburan</span>
           </article>
           <article class="product tilt" data-cat="tagihan">
-            <svg class="ico ico--lg"><use href="#i-card"/></svg>
-            <h3>Multifinance</h3>
-            <p>Angsuran kredit motor, mobil, dan elektronik.</p>
-            <span class="tag">Tagihan</span>
-          </article>
-          <article class="product tilt" data-cat="tagihan">
             <svg class="ico ico--lg"><use href="#i-home"/></svg>
             <h3>PBB</h3>
             <p>Pajak Bumi dan Bangunan di daerah yang didukung.</p>
@@ -297,11 +291,35 @@
       </div>
     </section>
 
-    <!-- ================= DEMO TERMINAL ================= -->
-    <section class="section" id="demo" aria-labelledby="demo-title">
+    <!-- ================= DAFTAR HARGA ================= -->
+    <section class="section" id="harga" aria-labelledby="harga-title">
       <div class="container">
         <header class="section__head reveal">
-          <p class="kicker">// 03 — SIMULASI TRANSAKSI</p>
+          <p class="kicker">// 03 — DAFTAR HARGA</p>
+          <h2 id="harga-title">Harga dalam <em>Rupiah</em>, transparan.</h2>
+          <p class="section__lead">Kisaran harga produk untuk mitra Ngonaroid, dalam Rupiah (IDR). Harga pasti setiap produk tampil di aplikasi sebelum Anda membayar.</p>
+        </header>
+
+        <div class="panel prices reveal">
+          <table class="price-table">
+            <caption class="sr-only">Kisaran harga produk dalam Rupiah</caption>
+            <thead>
+              <tr><th scope="col">Kategori</th><th scope="col">Contoh produk</th><th scope="col">Kisaran harga (IDR)</th></tr>
+            </thead>
+            <tbody>
+<!--PRICE_ROWS-->
+            </tbody>
+          </table>
+          <p class="prices__note">Harga dapat berubah sewaktu-waktu mengikuti harga penyedia. Harga yang berlaku adalah harga yang tampil di aplikasi saat transaksi dibuat. Pembayaran tagihan (PLN pascabayar, BPJS, PDAM, internet) sebesar tagihan dari biller ditambah biaya admin yang tampil saat cek tagihan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DEMO TERMINAL ================= -->
+    <section class="section section--alt" id="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">// 04 — SIMULASI TRANSAKSI</p>
           <h2 id="demo-title">Rasakan transaksi dalam <em>3 detik</em>.</h2>
           <p class="section__lead">Ketik nomor HP — operator terdeteksi otomatis. Ini hanya demo, tidak ada transaksi sungguhan.</p>
         </header>
@@ -349,10 +367,10 @@
     </section>
 
     <!-- ================= KALKULATOR CUAN ================= -->
-    <section class="section section--alt" id="cuan" aria-labelledby="cuan-title">
+    <section class="section" id="cuan" aria-labelledby="cuan-title">
       <div class="container">
         <header class="section__head reveal">
-          <p class="kicker">// 04 — KALKULATOR CUAN</p>
+          <p class="kicker">// 05 — KALKULATOR CUAN</p>
           <h2 id="cuan-title">Hitung potensi <em>penghasilanmu</em>.</h2>
           <p class="section__lead">Geser angkanya sesuai kondisimu. Hasil di bawah adalah estimasi sederhana, bukan jaminan pendapatan.</p>
         </header>
@@ -395,10 +413,10 @@
     </section>
 
     <!-- ================= KEUNGGULAN ================= -->
-    <section class="section" id="keunggulan" aria-labelledby="fitur-title">
+    <section class="section section--alt" id="keunggulan" aria-labelledby="fitur-title">
       <div class="container">
         <header class="section__head reveal">
-          <p class="kicker">// 05 — KENAPA NGONAROID</p>
+          <p class="kicker">// 06 — KENAPA NGONAROID</p>
           <h2 id="fitur-title">Dibangun untuk mitra yang ingin <em>tumbuh</em>.</h2>
         </header>
         <div class="grid grid--3 features">
@@ -437,10 +455,10 @@
     </section>
 
     <!-- ================= APLIKASI (Google Play) ================= -->
-    <section class="section section--alt" id="aplikasi" aria-labelledby="app-title">
+    <section class="section" id="aplikasi" aria-labelledby="app-title">
       <div class="container">
         <header class="section__head reveal">
-          <p class="kicker">// 06 — APLIKASI ANDROID</p>
+          <p class="kicker">// 07 — APLIKASI ANDROID</p>
           <h2 id="app-title">Loketmu, kini dalam <em>satu aplikasi</em>.</h2>
           <p class="section__lead">Unduh aplikasi <strong>Ngonaroid</strong> di Google Play untuk bertransaksi sebagai mitra Ngonaroid Digital Store: isi pulsa, bayar tagihan, cek saldo, dan pantau riwayat transaksi langsung dari HP Android.</p>
         </header>
@@ -490,10 +508,10 @@
     </section>
 
     <!-- ================= MODE KIOS ================= -->
-    <section class="section" id="kios" aria-labelledby="kios-title">
+    <section class="section section--alt" id="kios" aria-labelledby="kios-title">
       <div class="container">
         <header class="section__head reveal">
-          <p class="kicker">// 07 — MODE KIOS</p>
+          <p class="kicker">// 08 — MODE KIOS</p>
           <h2 id="kios-title">Tokomu jadi <em>mesin swalayan</em> 24 jam.</h2>
           <p class="section__lead">Dengan <strong>Mode Kios</strong> di aplikasi Ngonaroid, HP atau tablet Android berubah menjadi mesin layan-mandiri, seperti <i>vending machine</i>. Pelanggan memilih produk sendiri, membayar dengan <strong>QRIS</strong>, dan produk langsung terkirim, tanpa harus menunggu dilayani.</p>
         </header>
@@ -582,11 +600,47 @@
       </div>
     </section>
 
+    <!-- ================= CARA PEMBAYARAN ================= -->
+    <section class="section" id="bayar" aria-labelledby="bayar-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">// 09 — CARA PEMBELIAN &amp; PEMBAYARAN</p>
+          <h2 id="bayar-title">Dari pesan sampai <em>lunas</em>.</h2>
+          <p class="section__lead">Pembayaran QRIS di Ngonaroid diproses oleh <strong>Midtrans</strong>. Kode QRIS bisa dibayar dengan e-wallet atau mobile banking apa pun yang mendukung QRIS.</p>
+        </header>
+
+        <div class="grid grid--2 payflow">
+          <div class="panel reveal">
+            <h3>Beli produk</h3>
+            <ol class="paysteps">
+              <li><b>Pilih produk</b> di aplikasi Ngonaroid atau di layar Mode Kios. Harga dalam Rupiah tampil di setiap produk.</li>
+              <li><b>Isi nomor tujuan</b>: nomor HP, nomor meter/ID pelanggan PLN, atau ID pelanggan tagihan. Untuk tagihan, sistem menampilkan rincian tagihan dan biaya admin lebih dulu.</li>
+              <li><b>Periksa ringkasan pesanan</b>: produk, nomor tujuan, dan total yang harus dibayar.</li>
+              <li><b>Pilih cara bayar</b>: potong saldo, atau <b>bayar langsung dengan QRIS</b>.</li>
+              <li><b>Scan kode QRIS</b> yang tampil (halaman pembayaran Midtrans) dan bayar sesuai total sebelum batas waktu, biasanya 15 menit.</li>
+              <li><b>Pembayaran terkonfirmasi</b> oleh Midtrans, transaksi langsung diproses, dan SN atau token tampil di aplikasi.</li>
+            </ol>
+          </div>
+          <div class="panel reveal">
+            <h3>Isi saldo</h3>
+            <ol class="paysteps">
+              <li>Buka menu <b>Isi Saldo</b> di aplikasi dan masukkan nominal.</li>
+              <li>Pilih <b>QRIS</b> untuk pembayaran lewat Midtrans, atau transfer bank sesuai nominal dan kode unik pada tiket.</li>
+              <li>Scan kode QRIS dan bayar sebelum batas waktu.</li>
+              <li>Setelah pembayaran terkonfirmasi, saldo bertambah otomatis dan tiket berstatus sukses.</li>
+            </ol>
+            <h3 class="payflow__sub">Bila transaksi gagal</h3>
+            <p>Bila produk gagal diproses setelah pembayaran diterima, dana tidak hilang: nominalnya otomatis masuk ke saldo akun Anda dan dapat dipakai untuk transaksi berikutnya. Untuk pengembalian dana, hubungi CS. Lihat <a href="syarat-ketentuan/#refund">Kebijakan Pengembalian Dana</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= CARA GABUNG ================= -->
     <section class="section section--alt" id="cara" aria-labelledby="cara-title">
       <div class="container">
         <header class="section__head reveal">
-          <p class="kicker">// 08 — CARA GABUNG</p>
+          <p class="kicker">// 10 — CARA GABUNG</p>
           <h2 id="cara-title">Empat langkah menuju <em>online</em>.</h2>
         </header>
         <ol class="steps">
@@ -598,7 +652,7 @@
           <li class="step reveal">
             <span class="step__n"><b>02</b></span>
             <h3>Isi Saldo</h3>
-            <p>Deposit saldo lewat transfer bank atau e-wallet, nominal sesuai kemampuan.</p>
+            <p>Isi saldo lewat QRIS (diproses Midtrans) atau transfer bank, nominal sesuai kemampuan.</p>
           </li>
           <li class="step reveal">
             <span class="step__n"><b>03</b></span>
@@ -618,13 +672,13 @@
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container container--narrow">
         <header class="section__head reveal">
-          <p class="kicker">// 09 — FAQ</p>
+          <p class="kicker">// 11 — FAQ</p>
           <h2 id="faq-title">Pertanyaan yang sering <em>muncul</em>.</h2>
         </header>
         <div class="faq">
           <details class="panel reveal" open>
             <summary>Apa bedanya PPOB dengan konter pulsa biasa?</summary>
-            <p>Konter pulsa biasanya fokus ke pulsa dan paket data. PPOB mencakup jauh lebih banyak: token dan tagihan listrik, BPJS, PDAM, e-wallet, voucher game, hingga angsuran kredit — semuanya dari satu akun.</p>
+            <p>Konter pulsa biasanya fokus ke pulsa dan paket data. PPOB mencakup jauh lebih banyak: token dan tagihan listrik, BPJS, PDAM, e-wallet, voucher game, hingga TV kabel dan internet rumah — semuanya dari satu akun.</p>
           </details>
           <details class="panel reveal">
             <summary>Berapa modal yang dibutuhkan?</summary>

@@ -689,6 +689,28 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
   .skyline { bottom: 20%; }
 }
 
+/* ---------- price list & payment flow ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+.prices { padding: 8px 22px 22px; overflow-x: auto; }
+.price-table { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+.price-table th { text-align: left; font-family: var(--font-mono); font-weight: 400; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--c2); padding: 14px 12px; border-bottom: 1px solid var(--line); }
+.price-table td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.price-table td:first-child { font-weight: 700; white-space: nowrap; }
+.price-table td:last-child { font-family: var(--font-mono); white-space: nowrap; color: var(--c1); }
+.price-table td small { display: block; color: var(--muted); font-size: .85rem; }
+.prices__note { margin-top: 16px; color: var(--muted); font-size: .95rem; }
+.payflow h3 { margin-bottom: 12px; }
+.payflow__sub { margin-top: 22px; }
+.payflow p { color: var(--muted); font-weight: 500; }
+.payflow a { color: var(--c2); }
+.paysteps { counter-reset: ps; list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.paysteps li { counter-increment: ps; position: relative; padding-left: 40px; color: var(--muted); font-weight: 500; }
+.paysteps li b { color: var(--text); }
+.paysteps li::before { content: counter(ps, decimal-leading-zero); position: absolute; left: 0; top: 0; font-family: var(--font-mono); color: var(--c1); }
+@media (max-width: 920px) { .grid--2 { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .price-table td:first-child, .price-table td:last-child { white-space: normal; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
