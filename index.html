@@ -297,7 +297,7 @@
         <header class="section__head reveal">
           <p class="kicker">// 03 — DAFTAR HARGA</p>
           <h2 id="harga-title">Harga dalam <em>Rupiah</em>, transparan.</h2>
-          <p class="section__lead">Kisaran harga produk untuk mitra Ngonaroid, dalam Rupiah (IDR). Harga pasti setiap produk tampil di aplikasi sebelum Anda membayar.</p>
+          <p class="section__lead">Kisaran harga produk dalam Rupiah (IDR), langsung dari sistem Ngonaroid. Harga pasti setiap produk tampil di aplikasi sebelum Anda membayar.</p>
         </header>
 
         <div class="panel prices reveal">
@@ -306,10 +306,12 @@
             <thead>
               <tr><th scope="col">Kategori</th><th scope="col">Contoh produk</th><th scope="col">Kisaran harga (IDR)</th></tr>
             </thead>
-            <tbody>
-<!--PRICE_ROWS-->
+            <tbody id="priceRows" aria-live="polite">
+              <tr><td colspan="3" class="price-table__msg">Memuat daftar harga…</td></tr>
             </tbody>
           </table>
+          <noscript><p class="prices__note">Aktifkan JavaScript untuk melihat daftar harga terbaru. Harga setiap produk juga tampil di aplikasi Ngonaroid sebelum Anda membayar.</p></noscript>
+          <p class="prices__updated" id="pricesUpdated"></p>
           <p class="prices__note">Harga dapat berubah sewaktu-waktu mengikuti harga penyedia. Harga yang berlaku adalah harga yang tampil di aplikasi saat transaksi dibuat. Pembayaran tagihan (PLN pascabayar, BPJS, PDAM, internet) sebesar tagihan dari biller ditambah biaya admin yang tampil saat cek tagihan.</p>
         </div>
       </div>
@@ -722,7 +724,7 @@
             <svg class="ico"><use href="#i-mail"/></svg> Kirim Email
           </a>
         </div>
-        <p class="cta__mail">atau email ke <a href="mailto:cs@ngonaro.id">cs@ngonaro.id</a></p>
+        <p class="cta__mail">atau email ke <a href="mailto:cs@ngonaro.id">cs@ngonaro.id</a> · telepon <a href="tel:+6287867021391">+62 878-6702-1391</a></p>
 
         <div class="social" id="sosmed">
           <p class="social__title">Ikuti Ngonaroid di media sosial</p>
@@ -763,6 +765,7 @@
       </nav>
       <p class="footer__note">Operasional CS 24/7</p>
       <a class="footer__mail" href="mailto:cs@ngonaro.id"><svg class="ico"><use href="#i-mail"/></svg> cs@ngonaro.id</a>
+      <address class="footer__addr">Ngonaroid · Tangerang Selatan, Banten · Telepon <a href="tel:+6287867021391">+62 878-6702-1391</a></address>
       <nav class="footer__legal" aria-label="Dokumen legal">
         <a href="kebijakan-privasi/">Kebijakan Privasi</a>
         <a href="syarat-ketentuan/">Syarat &amp; Ketentuan</a>

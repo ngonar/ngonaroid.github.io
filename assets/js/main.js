@@ -11,6 +11,8 @@
     waMessage: 'Halo Ngonaroid Digital Store, saya tertarik jadi mitra PPOB. Boleh minta info pendaftarannya?',
     dayStart: 6,    // 06:00 → day theme
     nightStart: 18, // 18:00 → night theme
+    // Live price list: the Pelangi Engine's public endpoint (IP Center setting "Daftar harga publik").
+    priceApi: 'https://hth.ngonar.com/public/pricelist',
   };
 
   const $ = (s, el = document) => el.querySelector(s);
@@ -643,4 +645,51 @@
     calc();
   }));
   calc();
+  /* =========================================================
+     DAFTAR HARGA: live from the Pelangi Engine (/public/pricelist)
+     ========================================================= */
+  (() => {
+    const rows = $('#priceRows');
+    if (!rows) return;
+    const updated = $('#pricesUpdated');
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const message = text => { rows.innerHTML = `<tr><td colspan="3" class="price-table__msg">${esc(text)}</td></tr>`; };
+    const range = (lo, hi) => (lo === hi ? rupiah.format(lo) : `${rupiah.format(lo)} – ${rupiah.format(hi)}`);
+    const minmax = list => [Math.min(...list), Math.max(...list)];
+
+    fetch(CONFIG.priceApi, { cache: 'no-cache' })
+      .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then(d => {
+        if (!d || d.mata_uang !== 'IDR' || !Array.isArray(d.produk)) throw new Error('format');
+        const groups = new Map();
+        (d.kategori || []).forEach(c => groups.set(c.kode, { nama: c.nama, items: [] }));
+        d.produk.filter(p => p.status === 'OPEN').forEach(p => {
+          if (!groups.has(p.kategori)) groups.set(p.kategori, { nama: p.kategori, items: [] });
+          groups.get(p.kategori).items.push(p);
+        });
+        let html = '', count = 0;
+        groups.forEach(g => {
+          if (!g.items.length) return;
+          count += g.items.length;
+          const fixed = g.items.filter(p => p.tipe === 'PRA' && !p.nominal_bebas && p.harga > 0);
+          const bebas = g.items.filter(p => p.tipe === 'PRA' && p.nominal_bebas);
+          const pasca = g.items.filter(p => p.tipe === 'PASCA');
+          const prices = [];
+          if (fixed.length) prices.push(range(...minmax(fixed.map(p => p.harga))));
+          if (bebas.length) prices.push(`Nominal + biaya ${range(...minmax(bebas.map(p => p.harga)))}`);
+          if (pasca.length) prices.push(`Tagihan + admin ${range(...minmax(pasca.map(p => p.admin_per_bulan || 0)))}/bulan`);
+          const sample = [...fixed].sort((a, b) => a.harga - b.harga).concat(bebas, pasca).slice(0, 3).map(p => esc(p.nama));
+          const more = g.items.length > sample.length ? ` <small>${num.format(g.items.length)} produk</small>` : '';
+          html += `<tr><td>${esc(g.nama)}</td><td>${sample.join(', ')}${more}</td><td>${prices.join('<br>')}</td></tr>`;
+        });
+        if (!html) throw new Error('kosong');
+        rows.innerHTML = html;
+        if (updated) {
+          const when = new Date(d.diperbarui);
+          updated.textContent = `${num.format(count)} produk aktif` +
+            (isNaN(when) ? '' : ` · diperbarui ${when.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })}`);
+        }
+      })
+      .catch(() => message('Daftar harga sedang tidak dapat dimuat. Harga setiap produk tampil di aplikasi Ngonaroid sebelum Anda membayar.'));
+  })();
 })();
