@@ -646,47 +646,95 @@
   }));
   calc();
   /* =========================================================
-     DAFTAR HARGA: live from the Pelangi Engine (/public/pricelist)
+     DAFTAR HARGA: live from the Pelangi Engine (/public/pricelist),
+     every product with its price, filtered by category and paged
      ========================================================= */
   (() => {
     const rows = $('#priceRows');
     if (!rows) return;
     const updated = $('#pricesUpdated');
+    const filter = $('#priceCat');
+    const pager = $('#pricePager');
+    const PER_PAGE = 10;
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const message = text => { rows.innerHTML = `<tr><td colspan="3" class="price-table__msg">${esc(text)}</td></tr>`; };
-    const range = (lo, hi) => (lo === hi ? rupiah.format(lo) : `${rupiah.format(lo)} – ${rupiah.format(hi)}`);
-    const minmax = list => [Math.min(...list), Math.max(...list)];
+
+    // What a product costs, as shown in the price column.
+    const priceOf = p => {
+      if (p.tipe === 'PASCA') return `Tagihan + admin ${rupiah.format(p.admin_per_bulan || 0)}/bulan`;
+      if (p.nominal_bebas) {
+        const lim = p.nominal_min || p.nominal_max
+          ? `<small>Nominal ${rupiah.format(p.nominal_min || 0)}${p.nominal_max ? ` – ${rupiah.format(p.nominal_max)}` : ' ke atas'}</small>` : '';
+        return `Nominal + biaya ${rupiah.format(p.harga)}${lim}`;
+      }
+      return rupiah.format(p.harga);
+    };
+
+    let products = [];   // OPEN products, in category order then by price
+    let names = {};      // category code → name
+    let page = 1;
+
+    const render = () => {
+      const cat = filter ? filter.value : '';
+      const list = cat ? products.filter(p => p.kategori === cat) : products;
+      const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+      page = Math.min(Math.max(1, page), pages);
+      const from = (page - 1) * PER_PAGE;
+      const shown = list.slice(from, from + PER_PAGE);
+
+      rows.innerHTML = shown.map(p =>
+        `<tr><td>${esc(names[p.kategori] || p.kategori)}</td><td>${esc(p.nama)}</td><td>${priceOf(p)}</td></tr>`).join('');
+
+      if (!pager) return;
+      if (pages === 1) { pager.hidden = true; pager.innerHTML = ''; return; }
+      pager.hidden = false;
+      // Page numbers: first, last, and two either side of the current page.
+      const nums = [];
+      for (let i = 1; i <= pages; i++) {
+        if (i === 1 || i === pages || Math.abs(i - page) <= 2) nums.push(i);
+        else if (nums[nums.length - 1] !== '…') nums.push('…');
+      }
+      const btn = (label, to, attrs = '') => `<button type="button" class="pager__btn" data-page="${to}" ${attrs}>${label}</button>`;
+      pager.innerHTML =
+        btn('‹', page - 1, `aria-label="Halaman sebelumnya"${page === 1 ? ' disabled' : ''}`) +
+        nums.map(n => n === '…' ? '<span class="pager__gap">…</span>'
+          : btn(n, n, n === page ? 'aria-current="page"' : `aria-label="Halaman ${n}"`)).join('') +
+        btn('›', page + 1, `aria-label="Halaman berikutnya"${page === pages ? ' disabled' : ''}`) +
+        `<span class="pager__info">${num.format(from + 1)}–${num.format(from + shown.length)} dari ${num.format(list.length)} produk</span>`;
+    };
+
+    if (pager) pager.addEventListener('click', e => {
+      const b = e.target.closest('button[data-page]');
+      if (!b || b.disabled) return;
+      page = Number(b.dataset.page);
+      render();
+      const top = $('#harga .prices');
+      if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    if (filter) filter.addEventListener('change', () => { page = 1; render(); });
 
     fetch(CONFIG.priceApi, { cache: 'no-cache' })
       .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then(d => {
         if (!d || d.mata_uang !== 'IDR' || !Array.isArray(d.produk)) throw new Error('format');
-        const groups = new Map();
-        (d.kategori || []).forEach(c => groups.set(c.kode, { nama: c.nama, items: [] }));
-        d.produk.filter(p => p.status === 'OPEN').forEach(p => {
-          if (!groups.has(p.kategori)) groups.set(p.kategori, { nama: p.kategori, items: [] });
-          groups.get(p.kategori).items.push(p);
-        });
-        let html = '', count = 0;
-        groups.forEach(g => {
-          if (!g.items.length) return;
-          count += g.items.length;
-          const fixed = g.items.filter(p => p.tipe === 'PRA' && !p.nominal_bebas && p.harga > 0);
-          const bebas = g.items.filter(p => p.tipe === 'PRA' && p.nominal_bebas);
-          const pasca = g.items.filter(p => p.tipe === 'PASCA');
-          const prices = [];
-          if (fixed.length) prices.push(range(...minmax(fixed.map(p => p.harga))));
-          if (bebas.length) prices.push(`Nominal + biaya ${range(...minmax(bebas.map(p => p.harga)))}`);
-          if (pasca.length) prices.push(`Tagihan + admin ${range(...minmax(pasca.map(p => p.admin_per_bulan || 0)))}/bulan`);
-          const sample = [...fixed].sort((a, b) => a.harga - b.harga).concat(bebas, pasca).slice(0, 3).map(p => esc(p.nama));
-          const more = g.items.length > sample.length ? ` <small>${num.format(g.items.length)} produk</small>` : '';
-          html += `<tr><td>${esc(g.nama)}</td><td>${sample.join(', ')}${more}</td><td>${prices.join('<br>')}</td></tr>`;
-        });
-        if (!html) throw new Error('kosong');
-        rows.innerHTML = html;
+        const order = {};
+        (d.kategori || []).forEach((c, i) => { names[c.kode] = c.nama; order[c.kode] = i; });
+        products = d.produk
+          .filter(p => p.status === 'OPEN')
+          .sort((a, b) => ((order[a.kategori] ?? 1e9) - (order[b.kategori] ?? 1e9))
+            || a.kategori.localeCompare(b.kategori) || (a.harga - b.harga) || a.nama.localeCompare(b.nama));
+        if (!products.length) throw new Error('kosong');
+
+        if (filter) {
+          const cats = [...new Set(products.map(p => p.kategori))];
+          filter.innerHTML = '<option value="">Semua kategori</option>' +
+            cats.map(c => `<option value="${esc(c)}">${esc(names[c] || c)}</option>`).join('');
+          filter.closest('.prices__tools').hidden = false;
+        }
+        render();
         if (updated) {
           const when = new Date(d.diperbarui);
-          updated.textContent = `${num.format(count)} produk aktif` +
+          updated.textContent = `${num.format(products.length)} produk aktif` +
             (isNaN(when) ? '' : ` · diperbarui ${when.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })}`);
         }
       })
